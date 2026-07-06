@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CronOps Console - Resources Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#38485d",
+                        "on-tertiary-fixed": "#390c00",
+                        "surface-variant": "#dae2fd",
+                        "on-background": "#131b2e",
+                        "tertiary-fixed": "#ffdbd0",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#c2c6d8",
+                        "primary": "#0050cb",
+                        "tertiary-container": "#cc4204",
+                        "background": "#faf8ff",
+                        "on-secondary-fixed": "#0b1c30",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#a33200",
+                        "inverse-surface": "#283044",
+                        "outline": "#727687",
+                        "on-primary-fixed-variant": "#003fa4",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#faf8ff",
+                        "on-surface": "#131b2e",
+                        "secondary-container": "#d0e1fb",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#d2d9f4",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#d3e4fe",
+                        "surface-tint": "#0054d6",
+                        "primary-fixed": "#dae1ff",
+                        "surface": "#faf8ff",
+                        "surface-container-highest": "#dae2fd",
+                        "on-surface-variant": "#424656",
+                        "on-tertiary-container": "#fff6f4",
+                        "on-error": "#ffffff",
+                        "primary-fixed-dim": "#b3c5ff",
+                        "surface-container-low": "#f2f3ff",
+                        "surface-container": "#eaedff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e2e7ff",
+                        "tertiary-fixed-dim": "#ffb59d",
+                        "on-primary-fixed": "#001849",
+                        "primary-container": "#0066ff",
+                        "on-primary-container": "#f8f7ff",
+                        "secondary": "#505f76",
+                        "secondary-fixed-dim": "#b7c8e1",
+                        "inverse-primary": "#b3c5ff",
+                        "on-secondary-container": "#54647a",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-tertiary-fixed-variant": "#832600"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "gutter": "8px",
+                        "container-padding": "16px",
+                        "unit": "4px",
+                        "row-height-sm": "32px",
+                        "row-height-md": "40px"
+                    },
+                    "fontFamily": {
+                        "h2": ["Inter"],
+                        "code": ["JetBrains Mono"],
+                        "body-xs": ["Inter"],
+                        "label-caps": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "h1": ["Inter"]
+                    },
+                    "fontSize": {
+                        "h2": ["18px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "code": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "body-xs": ["11px", { "lineHeight": "14px", "fontWeight": "400" }],
+                        "label-caps": ["10px", { "lineHeight": "12px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "body-sm": ["13px", { "lineHeight": "18px", "fontWeight": "400" }],
+                        "h1": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background dark:bg-surface-container-lowest text-on-surface dark:text-on-background font-body-sm text-body-sm antialiased h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-[240px] bg-inverse-surface dark:bg-surface-container-lowest border-r border-outline-variant/10 hidden md:flex flex-col py-gutter px-unit z-20 shadow-none">
+<div class="px-3 mb-6 mt-2">
+<h1 class="text-h2 font-h2 text-primary-fixed dark:text-primary tracking-tight">CronOps Pro</h1>
+<p class="text-body-xs font-body-xs text-primary-fixed-dim dark:text-on-surface-variant opacity-70 mt-1">V2.4.1-Stable</p>
+</div>
+<div class="px-3 mb-6">
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary font-body-sm text-body-sm py-2 px-4 rounded transition-colors duration-150 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[16px]">add</span>
+                New Job
+            </button>
+</div>
+<ul class="flex-1 space-y-1">
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded bg-on-secondary-fixed-variant text-primary-fixed-dim font-bold cursor-pointer transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[16px]">inventory_2</span>
+                    Resources
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-secondary-fixed-variant hover:text-primary-fixed-dim hover:bg-on-secondary-fixed-variant/50 cursor-pointer transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+                    Cronjobs
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-secondary-fixed-variant hover:text-primary-fixed-dim hover:bg-on-secondary-fixed-variant/50 cursor-pointer transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[16px]">terminal</span>
+                    Executor
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-secondary-fixed-variant hover:text-primary-fixed-dim hover:bg-on-secondary-fixed-variant/50 cursor-pointer transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[16px]">list_alt</span>
+                    Logs
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-secondary-fixed-variant hover:text-primary-fixed-dim hover:bg-on-secondary-fixed-variant/50 cursor-pointer transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[16px]">settings</span>
+                    Settings
+                </a>
+</li>
+</ul>
+<div class="mt-auto border-t border-outline-variant/10 pt-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-secondary-fixed-variant hover:text-primary-fixed-dim hover:bg-on-secondary-fixed-variant/50 cursor-pointer transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[16px]">menu_book</span>
+                Documentation
+            </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-secondary-fixed-variant hover:text-primary-fixed-dim hover:bg-on-secondary-fixed-variant/50 cursor-pointer transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[16px]">support_agent</span>
+                Support
+            </a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-[240px] h-full overflow-hidden bg-background dark:bg-background">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center h-row-height-md px-container-padding bg-surface dark:bg-background border-b border-outline-variant dark:border-outline-variant/20 z-10 w-full shrink-0">
+<div class="flex items-center gap-4 flex-1">
+<h2 class="text-h2 font-h2 text-on-surface dark:text-on-background md:hidden">CronOps Console</h2>
+<div class="hidden md:flex relative max-w-md w-full ml-4">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[16px]">search</span>
+<input class="w-full bg-surface-container-low dark:bg-surface-container-highest border border-outline-variant/30 text-on-surface dark:text-on-background text-body-sm font-body-sm rounded pl-9 pr-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all" placeholder="Search resources, jobs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-body-xs font-body-xs text-on-surface-variant dark:text-on-surface-variant">Connection: Active</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-all duration-150 ease-in-out">
+<span class="material-symbols-outlined text-[20px]">account_tree</span>
+</button>
+<button class="p-2 rounded text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-all duration-150 ease-in-out">
+<span class="material-symbols-outlined text-[20px]">contrast</span>
+</button>
+<button class="p-2 rounded text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest transition-all duration-150 ease-in-out relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full border border-surface dark:border-background"></span>
+</button>
+<div class="h-6 w-px bg-outline-variant/30 mx-1"></div>
+<button class="w-7 h-7 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant/20 ml-1">
+<img class="w-full h-full object-cover" data-alt="A professional user avatar image showing a highly stylized geometric portrait in deep blues and subtle neon accents, fitting a technical dashboard theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuABPaB52-zL8T4LuL9wfFcMhsrftcH1dj9HpAakIn5DdnekEydS4HLsjSGt9J2DaT0AwIcFlc-fxjHfwGBiFSQM3yG4i_chWK41XywB6Hl0NJDYOFeRemnBI8Mv1cMij1EyzyOLoNAmbJHpFECDBzq4vv7QAcbLz-TuLs-n4zFFTTPvclClNAtPCZe4qlNflg0HB8ZuGfB9qmkJjrJRLTurnwdQrJoozMO6hGJ4FUVODH2Hex_5YljcdmrWHdLhJQZKjnhVYfAlG3oO"/>
+</button>
+</div>
+</div>
+</header>
+<!-- Dashboard Content Canvas -->
+<main class="flex-1 overflow-y-auto p-container-padding lg:p-6 custom-scrollbar">
+<div class="max-w-[1600px] mx-auto space-y-6">
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-2">
+<div>
+<h1 class="text-h1 font-h1 text-on-surface dark:text-on-background tracking-tight">Resources Overview</h1>
+<p class="text-body-sm font-body-sm text-on-surface-variant mt-1">Live metrics for cluster <span class="font-code text-code bg-surface-container-high dark:bg-surface-container px-1 py-0.5 rounded ml-1">prod-us-east-1</span></p>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 border border-outline-variant/30 rounded text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-low transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+                            Sync
+                        </button>
+<button class="px-3 py-1.5 bg-primary/10 text-primary border border-primary/20 rounded text-body-sm font-body-sm hover:bg-primary/20 transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">download</span>
+                            Report
+                        </button>
+</div>
+</div>
+<!-- Stats Grid (4 columns) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Stat 1 -->
+<div class="bg-surface dark:bg-[#1a2133] border border-outline-variant/20 rounded p-4 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-caps font-label-caps text-on-surface-variant uppercase">Total Accounts</span>
+<span class="material-symbols-outlined text-[16px] text-outline">group</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-h1 font-h1 text-on-surface dark:text-on-background">1,204</span>
+<span class="text-body-xs font-body-xs text-emerald-500 font-code text-code">+12%</span>
+</div>
+</div>
+<!-- Stat 2 -->
+<div class="bg-surface dark:bg-[#1a2133] border border-outline-variant/20 rounded p-4 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-caps font-label-caps text-on-surface-variant uppercase">Active Tokens / PATs</span>
+<span class="material-symbols-outlined text-[16px] text-outline">key</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-h1 font-h1 text-on-surface dark:text-on-background">8,432</span>
+<span class="text-body-xs font-body-xs text-on-surface-variant font-code text-code">/ 10k limit</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full mt-3 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 84%"></div>
+</div>
+</div>
+<!-- Stat 3 -->
+<div class="bg-surface dark:bg-[#1a2133] border border-outline-variant/20 rounded p-4 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-caps font-label-caps text-on-surface-variant uppercase">Active vs Inactive Jobs</span>
+<span class="material-symbols-outlined text-[16px] text-outline">schedule</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-h1 font-h1 text-on-surface dark:text-on-background">342</span>
+<span class="text-h2 font-h2 text-on-surface-variant">/ 89</span>
+</div>
+<div class="flex gap-1 mt-3 h-1">
+<div class="bg-primary h-full rounded-l-full" style="width: 79%"></div>
+<div class="bg-surface-container-highest h-full rounded-r-full" style="width: 21%"></div>
+</div>
+</div>
+<!-- Stat 4 -->
+<div class="bg-surface dark:bg-[#1a2133] border border-outline-variant/20 rounded p-4 flex flex-col justify-between">
+<div class="flex justify-between items-start mb-2">
+<span class="text-label-caps font-label-caps text-on-surface-variant uppercase">Executor Queue</span>
+<span class="material-symbols-outlined text-[16px] text-outline">terminal</span>
+</div>
+<div class="flex gap-3 mt-1">
+<div class="flex flex-col">
+<span class="text-body-xs font-body-xs text-on-surface-variant">Running</span>
+<span class="text-h2 font-h2 text-primary font-code text-code">24</span>
+</div>
+<div class="flex flex-col border-l border-outline-variant/20 pl-3">
+<span class="text-body-xs font-body-xs text-on-surface-variant">Pending</span>
+<span class="text-h2 font-h2 text-on-surface font-code text-code">18</span>
+</div>
+<div class="flex flex-col border-l border-outline-variant/20 pl-3">
+<span class="text-body-xs font-body-xs text-on-surface-variant">Failed</span>
+<span class="text-h2 font-h2 text-error font-code text-code">2</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Bento Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Left Column: Active Job Status (Span 2) -->
+<div class="lg:col-span-2 bg-surface dark:bg-[#1a2133] border border-outline-variant/20 rounded flex flex-col">
+<div class="p-4 border-b border-outline-variant/20 flex justify-between items-center">
+<h3 class="text-h2 font-h2 text-on-surface dark:text-on-background">Active Job Status</h3>
+<button class="text-primary text-body-xs font-body-xs hover:underline">View All Jobs</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/20 bg-surface-container-low/50 dark:bg-surface-container-highest/20">
+<th class="px-4 py-2 text-label-caps font-label-caps text-on-surface-variant font-medium">Job ID</th>
+<th class="px-4 py-2 text-label-caps font-label-caps text-on-surface-variant font-medium">Target</th>
+<th class="px-4 py-2 text-label-caps font-label-caps text-on-surface-variant font-medium">Status</th>
+<th class="px-4 py-2 text-label-caps font-label-caps text-on-surface-variant font-medium">Duration</th>
+<th class="px-4 py-2 text-label-caps font-label-caps text-on-surface-variant font-medium text-right">Actions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-outline-variant/10 hover:bg-surface-container-low/50 dark:hover:bg-surface-container-highest/10 transition-colors h-row-height-sm">
+<td class="px-4 py-1 font-code text-code text-on-surface dark:text-on-background">cron-idx-01</td>
+<td class="px-4 py-1 text-body-sm font-body-sm text-on-surface-variant truncate max-w-[150px]">data_sync_us_east</td>
+<td class="px-4 py-1">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-label-caps font-label-caps border border-primary/30 text-primary bg-primary/5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span> Running
+                                            </span>
+</td>
+<td class="px-4 py-1 font-code text-code text-on-surface-variant">02:14:45</td>
+<td class="px-4 py-1 text-right">
+<button class="text-outline hover:text-on-surface transition-colors p-1"><span class="material-symbols-outlined text-[16px]">more_vert</span></button>
+</td>
+</tr>
+<tr class="border-b border-outline-variant/10 hover:bg-surface-container-low/50 dark:hover:bg-surface-container-highest/10 transition-colors h-row-height-sm">
+<td class="px-4 py-1 font-code text-code text-on-surface dark:text-on-background">cron-sys-99</td>
+<td class="px-4 py-1 text-body-sm font-body-sm text-on-surface-variant truncate max-w-[150px]">db_backup_daily</td>
+<td class="px-4 py-1">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-label-caps font-label-caps border border-outline-variant/30 text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-outline-variant"></span> Pending
+                                            </span>
+</td>
+<td class="px-4 py-1 font-code text-code text-on-surface-variant">--</td>
+<td class="px-4 py-1 text-right">
+<button class="text-outline hover:text-on-surface transition-colors p-1"><span class="material-symbols-outlined text-[16px]">more_vert</span></button>
+</td>
+</tr>
+<tr class="border-b border-outline-variant/10 hover:bg-surface-container-low/50 dark:hover:bg-surface-container-highest/10 transition-colors h-row-height-sm">
+<td class="px-4 py-1 font-code text-code text-on-surface dark:text-on-background">cron-ml-42</td>
+<td class="px-4 py-1 text-body-sm font-body-sm text-on-surface-variant truncate max-w-[150px]">model_train_v4</td>
+<td class="px-4 py-1">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-label-caps font-label-caps border border-error/30 text-error bg-error/5">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Failed
+                                            </span>
+</td>
+<td class="px-4 py-1 font-code text-code text-on-surface-variant">00:04:12</td>
+<td class="px-4 py-1 text-right">
+<button class="text-outline hover:text-on-surface transition-colors p-1"><span class="material-symbols-outlined text-[16px]">more_vert</span></button>
+</td>
+</tr>
+<tr class="border-b border-outline-variant/10 hover:bg-surface-container-low/50 dark:hover:bg-surface-container-highest/10 transition-colors h-row-height-sm">
+<td class="px-4 py-1 font-code text-code text-on-surface dark:text-on-background">cron-net-03</td>
+<td class="px-4 py-1 text-body-sm font-body-sm text-on-surface-variant truncate max-w-[150px]">ping_external_apis</td>
+<td class="px-4 py-1">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-label-caps font-label-caps border border-emerald-500/30 text-emerald-500 bg-emerald-500/5">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Success
+                                            </span>
+</td>
+<td class="px-4 py-1 font-code text-code text-on-surface-variant">00:00:45</td>
+<td class="px-4 py-1 text-right">
+<button class="text-outline hover:text-on-surface transition-colors p-1"><span class="material-symbols-outlined text-[16px]">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right Column: System Health & Logs -->
+<div class="flex flex-col gap-gutter">
+<!-- System Health -->
+<div class="bg-surface dark:bg-[#1a2133] border border-outline-variant/20 rounded p-4">
+<h3 class="text-h2 font-h2 text-on-surface dark:text-on-background mb-4">System Health</h3>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="text-body-xs font-body-xs text-on-surface-variant">CPU Usage</span>
+<span class="font-code text-code text-on-surface">64%</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 64%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="text-body-xs font-body-xs text-on-surface-variant">Memory (RAM)</span>
+<span class="font-code text-code text-on-surface">82%</span>
+</div>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full overflow-hidden">
+<div class="bg-tertiary-container h-full rounded-full" style="width: 82%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Logs Preview -->
+<div class="bg-surface dark:bg-[#1a2133] border border-outline-variant/20 rounded p-4 flex-1 flex flex-col">
+<div class="flex justify-between items-center mb-3">
+<h3 class="text-h2 font-h2 text-on-surface dark:text-on-background">Recent Logs</h3>
+<button class="text-outline hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[16px]">open_in_new</span></button>
+</div>
+<div class="bg-inverse-surface dark:bg-[#0b101e] rounded p-3 flex-1 overflow-hidden font-code text-[11px] leading-[16px] text-outline-variant/80 space-y-1">
+<div class="flex gap-2"><span class="text-on-surface-variant">10:42:01</span> <span class="text-primary-fixed-dim">INFO</span> <span>[cron-idx-01] Starting batch processing...</span></div>
+<div class="flex gap-2"><span class="text-on-surface-variant">10:42:05</span> <span class="text-primary-fixed-dim">INFO</span> <span>[cron-idx-01] Connected to db-prod-read</span></div>
+<div class="flex gap-2"><span class="text-on-surface-variant">10:42:18</span> <span class="text-error-container">ERR</span> <span>[cron-ml-42] Timeout waiting for tensor allocation</span></div>
+<div class="flex gap-2"><span class="text-on-surface-variant">10:42:19</span> <span class="text-error-container">ERR</span> <span>[cron-ml-42] Job terminated with exit code 137</span></div>
+<div class="flex gap-2"><span class="text-on-surface-variant">10:42:30</span> <span class="text-primary-fixed-dim">INFO</span> <span>[cron-idx-01] Processed 5000/20000 records</span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
